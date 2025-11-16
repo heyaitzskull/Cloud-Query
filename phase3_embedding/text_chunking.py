@@ -48,9 +48,9 @@ def search(query, k=3):
 
 
 
-query = "What is Adversaries?"
-hits = search(query, k=3)
+query = input("Enter a question on Cloud System Compromises? ")
 
+hits = search(query, k=3)
 print("\nTop matches:")
 for h in hits:
     print(f"[{h['rank']}] score={h['score']:.3f}\n{h['chunk']}\n---")
