@@ -23,9 +23,9 @@ chunks = chunk_text(text, max_words=20, overlap=10)
 print(f"Total chunks: {len(chunks)}")
 
 
-def embedd_chunks(chunks):
-    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")  # 384-dim
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")  # 384-dim
 
+def embedd_chunks(chunks):
     embeddings = model.encode(chunks, convert_to_numpy=True, normalize_embeddings=True)
     return embeddings
 
@@ -34,4 +34,23 @@ def vector_database(embeddings):
     index = faiss.IndexFlatIP(dim)  
     index.add(embeddings)  
     return index
-    
+
+embeddings = embedd_chunks(chunks)
+index = vector_database(embeddings)
+
+def search(query, k=3):
+    q_emb = model.encode([query], convert_to_numpy=True, normalize_embeddings=True)
+    scores, idxs = index.search(q_emb, k)  # (1, k)
+    results = []
+    for rank, (i, s) in enumerate(zip(idxs[0], scores[0]), start=1):
+        results.append({"rank": rank, "score": float(s), "chunk": chunks[i]})
+    return results
+
+
+
+query = "What is Adversaries?"
+hits = search(query, k=3)
+
+print("\nTop matches:")
+for h in hits:
+    print(f"[{h['rank']}] score={h['score']:.3f}\n{h['chunk']}\n---")
