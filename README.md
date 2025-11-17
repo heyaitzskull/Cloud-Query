@@ -95,15 +95,16 @@ Example In Use:
     
     query = input("Enter a question on Cloud System Compromises? ")\
 
-    example: "What are Adversaries?"
-    example: "How do attackers exploit misconfigurations?"
-    example: "What is a common vulnerability in cloud systems?"
-    example: "What are the platforms affected?"
+    #example: "What are Adversaries?"
+    #example: "How do attackers exploit misconfigurations?"
+    #example: "What is a common vulnerability in cloud systems?"
+    #example: "What are the platforms affected?"
 
     hits = search(query, k=3)
     print("\nTop matches:")
     for h in hits:
         print(f"[{h['rank']}] score={h['score']:.3f}\n{h['chunk']}\n---")
+
 
 
 
