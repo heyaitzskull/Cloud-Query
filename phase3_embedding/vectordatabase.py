@@ -19,7 +19,7 @@ def chunk_text(text, max_words=200, overlap=40):
 with open("cloudsystems.txt", "r", encoding="utf-8") as f:
     text = f.read()
 
-chunks = chunk_text(text, max_words=20, overlap=10)
+chunks = chunk_text(text, max_words=40, overlap=10)
 print(f"Total chunks: {len(chunks)}")
 
 
@@ -48,7 +48,12 @@ def search(query, k=3):
 
 
 
-query = input("Enter a question on Cloud System Compromises? ")
+query = input("Enter a question on Cloud System Compromises? ")\
+
+#example: "What are Adversaries?"
+#example: "How do attackers exploit misconfigurations?"
+#example: "What is a common vulnerability in cloud systems?"
+#example: "What are the platforms affected?"
 
 hits = search(query, k=3)
 print("\nTop matches:")
