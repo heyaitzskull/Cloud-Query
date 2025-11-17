@@ -23,6 +23,7 @@ Together, these files form the complete vector-processing pipeline used in **Pha
 Splits text dataset into chunks with overlaps
 
 Functionality:
+    
     def chunk_text(text, max_words=200, overlap=40):
         words = text.split()
         chunks = []
@@ -42,12 +43,14 @@ Examples In Use:
     chunks = chunk_text(text, max_words=40, overlap=10)
     print(f"Total chunks: {len(chunks)}")
 To run to output:
+    
     python vectordatabase.py
 
 ## Step 2 Chunks -> Vectors
 Embeddings created through SentenceTransformers
 
 Functionality:
+    
     model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
     def embedd_chunks(chunks):
@@ -55,6 +58,7 @@ Functionality:
         return embeddings
 
 Example In Use:
+    
     embeddings = embedd_chunks(chunks)
 
 
@@ -62,6 +66,7 @@ Example In Use:
 Storing the embeddings in a FAISS in-memory index
 
 Functionality:
+    
     def vector_database(embeddings):
         dim = embeddings.shape[1]
         index = faiss.IndexFlatIP(dim)
@@ -69,6 +74,7 @@ Functionality:
         return index
 
 Example In Use:
+    
     index = vector_database(embeddings)
 
 
@@ -76,6 +82,7 @@ Example In Use:
 User Input for query and passed to  the system and retrieves the top-k most similar chunks
 
 Functionality:
+    
     def search(query, k=3):
         q_emb = model.encode([query], convert_to_numpy=True, normalize_embeddings=True)
         scores, idxs = index.search(q_emb, k)
@@ -85,6 +92,7 @@ Functionality:
         return results
 
 Example In Use:
+    
     query = input("Enter a question on Cloud System Compromises? ")\
 
     example: "What are Adversaries?"
@@ -96,6 +104,7 @@ Example In Use:
     print("\nTop matches:")
     for h in hits:
         print(f"[{h['rank']}] score={h['score']:.3f}\n{h['chunk']}\n---")
+
 
 
 
