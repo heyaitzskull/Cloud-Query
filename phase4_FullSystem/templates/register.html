@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Account</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 
 <body>
@@ -13,7 +13,6 @@
     <div class="nav-left">User Management System</div>
     <div class="nav-right">
         <a href="/" class="nav-btn">Home</a>
-        <a href="/login" class="nav-btn">Login</a>
     </div>
 </nav>
 
@@ -34,7 +33,7 @@
         <label>Password</label>
         <input type="password" name="password" required>
 
-        <button class="btn primary" type="submit">Create Account</button>
+        <button class="btn secondary" type="submit">Create Account</button>
     </form>
 
     <p class="alt-link">Already have an account? <a href="/login">Login</a></p>

@@ -2,7 +2,8 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f3f4f7;
+    background: #f58d67;
+    background: linear-gradient(90deg, rgba(245, 141, 103, 1) 0%, rgba(194, 97, 163, 1) 42%, rgba(61, 139, 227, 1) 100%);
     color: #333;
 }
 
@@ -11,23 +12,25 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #2c3e50;
+    background: rgba(0, 0, 0);
     padding: 15px 20px;
-    color: #fff;
+    color: #ffffff;
+    font-weight: bold;
 }
 
 .nav-right .nav-btn {
     margin-left: 15px;
     text-decoration: none;
     padding: 8px 14px;
-    background: #3498db;
+    background: #000000;
     border-radius: 5px;
     color: white;
     transition: 0.2s;
 }
 
 .nav-right .nav-btn:hover {
-    background: #1d6fa5;
+    background: #60bfff;
+    color: black;
 }
 
 /* Hero Section */
@@ -62,22 +65,31 @@ body {
 }
 
 .primary {
-    background: #3498db;
+    background: #4db8ff;
     color: white;
+    display: inline-block;
+    border: none;
 }
 
 .primary:hover {
     background: #2179b8;
+    transform: scale(1.05);
+    cursor: pointer;
+    
 }
 
 .secondary {
-    background: #7f8c8d;
+    background: #6ad150;
     color: white;
     margin-left: 10px;
+    display: inline-block;
+    border: none;
 }
 
 .secondary:hover {
-    background: #636e72;
+    background: #37931b;
+    transform: scale(1.05);
+    cursor: pointer;
 }
 
 

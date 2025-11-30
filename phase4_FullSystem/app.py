@@ -3,7 +3,9 @@ import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='static', template_folder='templates')
+
+# app = Flask(__name__)
 app.secret_key = "my_ninjaturtles_key_123!"
 
 DATABASE = "users.db"
@@ -76,7 +78,11 @@ def login():
 def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
-    return f"Welcome, {session['username']}! This is your dashboard."
+    else:
+        user = session['username']
+        # print(user)
+    return render_template("dashboard.html", user=user)
+    # return f"Welcome, {session['username']}! This is your dashboard."
 
 @app.route("/admin/users")
 def admin_list_users():
