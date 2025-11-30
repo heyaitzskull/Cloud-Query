@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}"/>
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">User Management System</div>
+        <div class="nav-right">
+            <a href="/logout" class="nav-btn">Logout</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Welcome! {{user}}</h1>
+        
+    </header>
+
+</body>
+</html>

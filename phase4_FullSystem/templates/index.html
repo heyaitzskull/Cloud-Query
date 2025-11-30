@@ -4,23 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}"/>
+
 </head>
 <body>
 
     <nav class="navbar">
         <div class="nav-left">User Management System</div>
-        <div class="nav-right">
-            <a href="/login" class="nav-btn">Login</a>
-            <a href="/register" class="nav-btn">Sign Up</a>
-        </div>
+    
     </nav>
 
     <header class="hero">
         <h1>Welcome!</h1>
+        <br/>
+        <br/>
         <div class="hero-buttons">
-            <a href="/register" class="btn primary">Create an Account</a>
-            <a href="/login" class="btn secondary">Login</a>
+            <a href="/login" class="btn primary">Login</a>
+            <a href="/register" class="btn secondary">Create an Account</a>
+
         </div>
     </header>
 
