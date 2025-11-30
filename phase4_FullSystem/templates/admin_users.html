@@ -3,6 +3,7 @@
 <head>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <title>Admin Users</title>
+
 </head>
 <body>
 
@@ -17,16 +18,17 @@
         <tbody>
             {% for u in users %}
             <tr>
-                <td>{{ u[0] }}</td>
-                <td>{{ u[1] }}</td>
-                <td>{{ u[2] }}</td>
-                <td>{{ u[3] }}</td>
-                <td><a href="/admin/edit/{{ u[0] }}">Edit</a></td>
+                <td>{{ u['id'] }}</td>
+                <td>{{ u['username'] }}</td>
+                <td>{{ u['email'] }}</td>
+                <td>{{ u['role'] }}</td>
+
+                <td><a href="{{ url_for('admin_edit_user', user_id=u['id']) }}">Edit</a></td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
-</div>
-
-</body>
+    <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+    </body>
 </html>

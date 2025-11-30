@@ -146,3 +146,19 @@ input:focus {
 .alt-link {
     margin-top: 15px;
 }
+
+.logout-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #0030cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    float: right;
+    margin-bottom: 20px;
+}
+
+.logout-btn:hover {
+    background-color: #1e4b7f;
+}
+
