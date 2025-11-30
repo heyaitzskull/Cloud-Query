@@ -6,11 +6,17 @@
 </head>
 <body>
 
-<div class="container">
-    <h2>Your Uploaded Documents</h2>
+<nav class="navbar">
+    <div class="nav-left">User Management System</div>
+    <div class="nav-right">
+    <a href="/logout" class="nav-btn">Logout</a>
+    </div>
+</nav>
 
-    <a href="/curator/upload" class="button">Upload New Document</a>
-    <a href="/logout" class="logout">Logout</a>
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <h2 style="color: white;">Your Uploaded Documents</h2>
+
+    <a href="/curator/upload" class="btn secondary">Upload New Document</a>
 
     <table class="table">
         <thead>
@@ -19,15 +25,22 @@
             </tr>
         </thead>
         <tbody>
-            {% for d in docs %}
-            <tr>
-                <td>{{ d[0] }}</td>
-                <td>{{ d[3] }}</td>
-                <td>{{ d[2] }}</td>
-                <td>{{ d[4] }}</td>
-                <td><a href="/curator/delete/{{ d[0] }}">Delete</a></td>
-            </tr>
-            {% endfor %}
+
+            {% if not docs %}
+                <tr>
+                    <td colspan="5" style="text-align:center;">Nothing so far...</td>
+                </tr>
+            {% else %}
+                {% for d in docs %}
+                <tr>
+                    <td>{{ d[0] }}</td>
+                    <td>{{ d[3] }}</td>
+                    <td>{{ d[2] }}</td>
+                    <td>{{ d[4] }}</td>
+                    <td><a href="/curator/delete/{{ d[0] }}">Delete</a></td>
+                </tr>
+                {% endfor %}
+            {% endif %}
         </tbody>
     </table>
 

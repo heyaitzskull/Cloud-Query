@@ -6,9 +6,17 @@
 
 </head>
 <body>
+<nav class="navbar">
+    <div class="nav-left">User Management System</div>
+    <div class="nav-right">
+        <a href="/logout" class="nav-btn">Logout</a>
+    </div>
+</nav>
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
 
-<div class="container">
-    <h2>All Users</h2>
+    <h2 style="color: white;">All Users</h2>
+
+    <div>
     <table class="table">
         <thead>
             <tr>
@@ -16,22 +24,32 @@
             </tr>
         </thead>
         <tbody>
-            {% for u in users %}
-            <tr>
-                <td>{{ u['id'] }}</td>
-                <td>{{ u['username'] }}</td>
-                <td>{{ u['email'] }}</td>
-                <td>{{ u['role'] }}</td>
 
-                <td><a href="{{ url_for('admin_edit_user', user_id=u['id']) }}">Edit</a> |
-                    <a href="{{ url_for('delete_user', user_id=u['id']) }}" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
-                </td>
-                
-            </tr>
-            {% endfor %}
+            {% if not users%}
+                <tr>
+                    <td colspan="5" style="text-align:center;">No users so far...</td>
+                </tr>
+
+            {%else%}
+
+                {% for u in users %}
+                <tr>
+                    <td>{{ u['id'] }}</td>
+                    <td>{{ u['username'] }}</td>
+                    <td>{{ u['email'] }}</td>
+                    <td>{{ u['role'] }}</td>
+
+                    <td><a href="{{ url_for('admin_edit_user', user_id=u['id']) }}">Edit</a> |
+                        <a href="{{ url_for('delete_user', user_id=u['id']) }}" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            {%endif%}
         </tbody>
     </table>
-    <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
     </div>
     </body>
 </html>

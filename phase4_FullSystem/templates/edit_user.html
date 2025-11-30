@@ -6,19 +6,32 @@
 </head>
 <body>
 
+<nav class="navbar">
+    <div class="nav-left">User Management System</div>
+    <div class="nav-right">
+        <a href="/logout" class="nav-btn">Logout</a>
+    </div>
+</nav>
 <div class="container">
     <h2>Edit User</h2>
-    <form method="POST">
-        <input name="username" value="{{ user[1] }}" required><br>
-        <input name="email" value="{{ user[2] }}"><br>
+    </br>
+    
+    <form method="POST" class="edit-form">
+        <label>Username</label>
+        <input name="username" value="{{ user[1] }}" required>
 
+        <label>Email</label>
+        <input name="email" value="{{ user[2] }}">
+
+        <label>Role</label>
         <select name="role">
             <option value="user" {% if user[3]=='user' %}selected{% endif %}>User</option>
             <option value="admin" {% if user[3]=='admin' %}selected{% endif %}>Admin</option>
-        </select><br>
+        </select>
 
-        <button>Save</button>
+        <button class="btn secondary" type="submit">Save</button>
     </form>
+
 </div>
 
 </body>

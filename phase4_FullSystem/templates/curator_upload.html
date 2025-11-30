@@ -5,9 +5,16 @@
     <title>Upload Document</title>
 </head>
 <body>
+<nav class="navbar">
+    <div class="nav-left">User Management System</div>
+    <div class="nav-right">
+    <a href="/logout" class="nav-btn">Logout</a>
+    </div>
+</nav>
 
 <div class="container">
     <h2>Upload Document</h2>
+    
     <form action="/curator/upload"
         method="POST" 
         enctype="multipart/form-data">
@@ -17,11 +24,12 @@
         <label>Select .txt file</label>
         <input type="file" name="document" accept=".txt" required>
 
-        <button type="submit">Upload</button>
+        <button class="btn secondary" type="submit">Upload</button>
+
     </form>
 
     <br>
-    <a href="/curator">Back</a>
+    <a href="/curator" class="btn primary" type="submit">Back</a>
 </div>
 
 </body>

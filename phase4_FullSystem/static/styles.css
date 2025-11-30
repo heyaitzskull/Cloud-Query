@@ -1,11 +1,26 @@
 /* Global */
-body {
+html, body {
+    height: 100%;
     margin: 0;
+}
+
+body {
     font-family: Arial, sans-serif;
-    background: #f58d67;
     background: linear-gradient(90deg, rgba(245, 141, 103, 1) 0%, rgba(194, 97, 163, 1) 42%, rgba(61, 139, 227, 1) 100%);
     color: #333;
-    
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Optional: keeps background fixed when scrolling */
+}
+
+@media screen and (max-width: 850px) {
+    #query {
+        max-width: 250px;
+    }
+
+    .table {
+        max-width: 40%;
+    }
 }
 
 /* Navbar */
@@ -110,6 +125,97 @@ body {
     margin-bottom: 20px;
 }
 
+.container {
+    width: 80%;
+    height: auto;
+    border: 0px solid blue;
+    border-radius: 20px;
+    margin: 25px auto; 
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    
+}
+
+.container label {
+    margin: 0px;
+    font-weight: bold;
+}
+.container input {
+    margin: 0px;
+}
+.container select {
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid rgb(189, 189, 189);
+}
+.container select:focus {
+
+    border: 1px solid rgb(85, 156, 204);
+}
+
+select {
+    height: 45px;
+    border-radius: 6px;
+    border: 1px solid rgb(189, 189, 189);
+}
+select:focus {
+    border: 1px solid rgb(85, 156, 204);
+}
+
+.table {
+    /* width: 900px; */
+    width: 100vh;
+    border-collapse: collapse;
+    margin: 20px auto;
+    font-size: 16px;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #4db8ff;
+    color: white;
+}
+
+.table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f7ff;
+}
+
+.table a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.table a:hover {
+    text-decoration: underline;
+}
+
+.table td:last-child {
+    text-align: center;
+}
+
 /* Form Inputs */
 form {
     display: flex;
@@ -140,6 +246,10 @@ input:focus {
     padding: 10px;
     color: #c0392b;
     border-radius: 6px;
+}
+
+#query {
+    width: 500px;
 }
 
 /* Link under forms */
