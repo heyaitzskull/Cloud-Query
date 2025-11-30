@@ -78,6 +78,48 @@ def dashboard():
         return redirect(url_for("login"))
     return f"Welcome, {session['username']}! This is your dashboard."
 
+@app.route("/admin/users")
+def admin_list_users():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("role") != "admin":
+        return "Access denied. Admins only.", 403
+
+    db = get_db()
+    users = db.execute("SELECT id, username, email, role FROM users").fetchall()
+
+    return render_template("admin_users.html", users=users)
+
+@app.route("/admin/users/edit/<int:user_id>", methods=["GET", "POST"])
+def admin_edit_user(user_id):
+    if "user_id" not in session or session.get("role") != "admin":
+        return "Access denied. Admins only.", 403
+
+    db = get_db()
+
+    if request.method == "POST":
+        username = request.form["username"]
+        email = request.form["email"]
+        role = request.form["role"]
+
+        try:
+            db.execute(
+                "UPDATE users SET username = ?, email = ?, role = ? WHERE id = ?",
+                (username, email, role, user_id),
+            )
+            db.commit()
+            return redirect(url_for("admin_list_users"))
+        except sqlite3.IntegrityError:
+            return "Email already exists. Try a different one.", 400
+
+    user = db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    if user is None:
+        return "User not found.", 404
+
+    return render_template("edit_user.html", user=user)
+
+
 @app.route("/logout")
 def logout():
     session.clear()
