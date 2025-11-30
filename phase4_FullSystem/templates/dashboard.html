@@ -19,10 +19,9 @@
     {% if results %}
     <h3>Top Result:</h3>
     <ul>
-        <li style="font-size: 20px;">
-            {{ results[0].chunk }}
-            </li>
-        </ul>
+        {{ results[0].chunk }} 
+    </ul>
+    </br>
     {% elif results is not none %}
         <p>No results found.</p>
     {% endif %}
