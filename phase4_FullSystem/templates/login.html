@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">User Management System</div>
+    <div class="nav-right">
+        <a href="/" class="nav-btn">Home</a>
+        <a href="/register" class="nav-btn">Sign Up</a>
+    </div>
+</nav>
+
+<div class="form-container">
+    <h2>Login</h2>
+
+    {% if message %}
+        <p class="msg">{{ message }}</p>
+    {% endif %}
+
+    <form action="/login" method="POST">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button class="btn primary" type="submit">Login</button>
+    </form>
+
+    <p class="alt-link">Don’t have an account? <a href="/register">Create one</a></p>
+</div>
+
+</body>
+</html>

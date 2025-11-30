@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Edit User</title>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit User</h2>
+    <form method="POST">
+        <input name="username" value="{{ user[1] }}" required><br>
+        <input name="email" value="{{ user[2] }}"><br>
+
+        <select name="role">
+            <option value="user" {% if user[3]=='user' %}selected{% endif %}>User</option>
+            <option value="admin" {% if user[3]=='admin' %}selected{% endif %}>Admin</option>
+        </select><br>
+
+        <button>Save</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">User Management System</div>
+    <div class="nav-right">
+        <a href="/" class="nav-btn">Home</a>
+        <a href="/login" class="nav-btn">Login</a>
+    </div>
+</nav>
+
+<div class="form-container">
+    <h2>Create Your Account</h2>
+
+    {% if message %}
+        <p class="msg">{{ message }}</p>
+    {% endif %}
+
+    <form action="/register" method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button class="btn primary" type="submit">Create Account</button>
+    </form>
+
+    <p class="alt-link">Already have an account? <a href="/login">Login</a></p>
+</div>
+
+</body>
+</html>
