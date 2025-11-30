@@ -99,7 +99,7 @@ def login():
 
 
 # ---------------- DASHBOARD ----------------
-@app.route("/dashboard")
+@app.route("/dashboard", methods=["GET", "POST"])
 def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
@@ -110,8 +110,19 @@ def dashboard():
         return redirect(url_for("admin_users"))
     if role == "curator":
         return redirect(url_for("curator_dashboard"))
+    
+    results = None
+    if request.method == "POST":
+        query = request.form.get("query")
+        print(f"Received query: {query}")
+        results = search(query, k=5)
 
-    return render_template("dashboard.html", user=session["username"])
+        conn= get_user_db()
+        conn.execute("INSERT INTO queries (user_id, query) VALUES (?, ?)",
+                        (session["user_id"], query,results))
+        conn.commit()
+
+    return render_template("dashboard.html", user=session["username"], results=results)
 
 
 # ---------------- ADMIN ----------------
@@ -148,6 +159,17 @@ def admin_edit_user(user_id):
 
     user = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
     return render_template("edit_user.html", user=user)
+
+@app.route("/admin/delete_user/<int:user_id>")
+def delete_user(user_id):
+    if session.get("role") != "admin":
+        return "Unauthorized", 403
+
+    db = get_user_db()
+    db.execute("DELETE FROM queries WHERE user_id=?", (user_id,))
+    db.execute("DELETE FROM users WHERE id=?", (user_id,))
+    db.commit()
+    return redirect(url_for('admin_list_users'))
 
 
 # ---------------- CURATOR ----------------

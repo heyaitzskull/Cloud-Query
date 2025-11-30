@@ -1,25 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}"/>
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>End User Dashboard</title>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-left">User Management System</div>
-        <div class="nav-right">
-            <a href="/logout" class="nav-btn">Logout</a>
-        </div>
-    </nav>
+<div class="container">
+    <h2>Welcome, {{ user }}!</h2>
+    
+    <form action="{{ url_for('dashboard') }}" method="POST">
+        <label for="query">Enter your question:</label><br>
+        <input type="text" id="query" name="query" placeholder="Enter Your Question"  required>
+        <button type="submit">Search</button>
+    </form>
 
-    <header class="hero">
-        <h1>Welcome! {{user}}</h1>
-        
-    </header>
+    {% if results %}
+    <h3>Search Results:</h3>
+    <ul>
+        {% for r in results %}
+            <li><strong>Rank {{ r.rank }}</strong> (Score: {{ "%.3f"|format(r.score) }}): {{ r.chunk }}</li>
+        {% endfor %}
+    </ul>
+    {% elif results is not none %}
+        <p>No results found.</p>
+    {% endif %}
+    
+    <br>
+    <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+</div>
 
 </body>
 </html>
+

@@ -46,6 +46,15 @@ def init_db():
     );
     """)
 
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS queries (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            query_text TEXT NOT NULL,
+            result_text TEXT NOT NULL,
+            queried_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+    """)
     db.commit()
     db.close()
 
