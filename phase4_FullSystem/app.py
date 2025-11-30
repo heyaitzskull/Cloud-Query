@@ -4,7 +4,7 @@ import os
 from werkzeug.security import generate_password_hash, check_password_hash
 
 # Import document DB helpers
-from database import insert_document, insert_chunks, delete_document
+from database import insert_document, insert_chunks, delete_document, add_query, delete_queries, init_db, get_db
 
 # Import vector DB utilities
 from vectordb import chunk_text, embedd_chunks, load_documents_and_build_index, search
@@ -117,12 +117,9 @@ def dashboard():
         print(f"Received query: {query}")
         results = search(query, k=5)
 
-        conn= get_user_db()
-        conn.execute("INSERT INTO queries (user_id, query) VALUES (?, ?)",
-                        (session["user_id"], query,results))
-        conn.commit()
+        add_query(session["user_id"], query, results)
 
-    return render_template("dashboard.html", user=session["username"], results=results)
+    return render_template("dashboard.html", user=session["username"], results=results if results else None)
 
 
 # ---------------- ADMIN ----------------
@@ -165,11 +162,12 @@ def delete_user(user_id):
     if session.get("role") != "admin":
         return "Unauthorized", 403
 
+    delete_queries(user_id)
     db = get_user_db()
-    db.execute("DELETE FROM queries WHERE user_id=?", (user_id,))
+    
     db.execute("DELETE FROM users WHERE id=?", (user_id,))
     db.commit()
-    return redirect(url_for('admin_list_users'))
+    return redirect(url_for('admin_users'))
 
 
 # ---------------- CURATOR ----------------
@@ -244,5 +242,6 @@ def logout():
 # ---------------------------------------------------------
 if __name__ == "__main__":
     init_user_db()               # Create users.db tables
+    init_db()
     load_documents_and_build_index()  # Load embeddings from database.db
     app.run(debug=True)

@@ -91,3 +91,21 @@ def delete_document(doc_id):
     c.execute("DELETE FROM chunks WHERE document_id=?", (doc_id,))
     conn.commit()
     conn.close()
+
+def add_query(user_id, query_text, results):
+    conn = sqlite3.connect(DB_NAME)
+    c = conn.cursor()
+    result_text = results[0]["chunk"] if results else ""
+    c.execute(
+        "INSERT INTO queries (user_id, query_text, result_text, queried_at) VALUES (?,?,?,datetime('now'))",
+        (user_id, query_text, result_text)
+    )
+    conn.commit()
+    conn.close()
+
+def delete_queries(user_id):
+    conn = sqlite3.connect(DB_NAME)
+    c = conn.cursor()
+    c.execute("DELETE FROM queries WHERE user_id=?", (user_id,))
+    conn.commit()
+    conn.close()

@@ -25,12 +25,12 @@
     </form>
 
     {% if results %}
-    <h3>Search Results:</h3>
+    <h3>Top Result:</h3>
     <ul>
-        {% for r in results %}
-            <li><strong>Rank {{ r.rank }}</strong> (Score: {{ "%.3f"|format(r.score) }}): {{ r.chunk }}</li>
-        {% endfor %}
-    </ul>
+        <li style="font-size: 20px;">
+            {{ results[0].chunk }}
+            </li>
+        </ul>
     {% elif results is not none %}
         <p>No results found.</p>
     {% endif %}
