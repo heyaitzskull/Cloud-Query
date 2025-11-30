@@ -14,15 +14,7 @@
 </nav>
 
 <div class="container">
-    <h2>Welcome, {{ user }}!</h2>
-    <label for="query">Enter your question:</label><br>
-    
-    <form action="{{ url_for('dashboard') }}" method="POST">
-        <div>
-            <input class="question" type="text" id="query" name="query" placeholder="Enter Your Question"  required>
-            <button class="btn secondary" type="submit">Search</button>
-        <div>
-    </form>
+    <h2>Welcome, {{ user }}!</h2> 
 
     {% if results %}
     <h3>Top Result:</h3>
@@ -34,6 +26,15 @@
     {% elif results is not none %}
         <p>No results found.</p>
     {% endif %}
+    
+    <form action="{{ url_for('dashboard') }}" method="POST">
+        <div>
+            <input class="question" type="text" id="query" name="query" placeholder="Enter Your Question"  required>
+            <button class="btn secondary" type="submit">Search</button>
+        <div>
+    </form>
+
+    
     
     <br>
 </div>
